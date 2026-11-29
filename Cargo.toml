@@ -1,0 +1,7 @@
+[package]
+name = "n_body"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ouroboros_ecs = {git="https://github.com/Ravasszdi/Ouroboros_ecs.git"}
