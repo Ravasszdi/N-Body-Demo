@@ -1,3 +1,5 @@
+use std::time::Duration;
+
 use sdl2::{
     event::Event,
     keyboard::Keycode,
@@ -36,13 +38,11 @@ fn main() {
         CANVAS = Some(&mut canvas);
     }
 
-    canvas.set_draw_color(Color::RGB(0, 255, 255));
+    canvas.set_draw_color(Color::RGB(0, 0, 0));
     canvas.clear();
     canvas.present();
     let mut event_pump = sdl_context.event_pump().unwrap();
     'running: loop {
-        canvas.set_draw_color(Color::RGB(255, 255, 255));
-        canvas.fill_rect(Rect::new(500, 500, 1, 1));
         for event in event_pump.poll_iter() {
             match event {
                 Event::Quit { .. }
