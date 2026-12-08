@@ -1,3 +1,5 @@
+use std::f64::consts::PI;
+
 use sdl2::rect::Point;
 
 pub type Mass = f64;
@@ -20,13 +22,13 @@ impl Position {
     }
 
     pub fn direction_to(&self, other: &Position) -> Rad {
-        let a = (self.0 - other.0).abs();
-        let b = (self.1 - other.1).abs();
+        let da = self.0 - other.0;
+        let db = self.1 - other.1;
 
-        let alpha = (a / b).atan();
+        let alpha = (db / da).atan();
         println!("szög: {}", alpha);
         debug_assert!(
-            alpha <= 2.0 && alpha >= 0.0,
+            alpha <= PI && alpha >= -PI,
             "A radián nem lehet 2-nél nagyobb vagy 0-nál kisseb!"
         );
         alpha

@@ -23,11 +23,11 @@ pub fn velocity_update(ecs: &RawEcs, _delta: &Second, id: ID) -> Velocity {
             let f_newton: f64 = GRAVITATIONAL_CONSTANT!() * (mass * other_mass / distent);
 
             /* !!!! */
-            let a: f64 = f_newton / mass;
+            //let a: f64 = f_newton / mass;
             // x
-            v.0 += (a * STATIC_DELTA) * direction.sin();
+            v.0 += ((f_newton * STATIC_DELTA) / mass) * direction.cos();
             // y
-            v.1 += (a * STATIC_DELTA) * direction.cos();
+            v.1 += ((f_newton * STATIC_DELTA) / mass) * direction.sin();
         }
     }
 

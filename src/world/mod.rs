@@ -12,11 +12,12 @@ pub mod system;
 #[macro_export]
 macro_rules! GRAVITATIONAL_CONSTANT {
     () => {
-        6.6743015f64 * 10.0_f64.powi(-11)
+        //6.6743015f64 * 10.0_f64.powi(-11)
+        6.6743015f64 * 10.0_f64.powi(-9)
     };
 }
 
-const STATIC_DELTA: f64 = 0.001;
+const STATIC_DELTA: f64 = 0.1;
 
 Ecs_builder! {
     Components World {

@@ -12,7 +12,7 @@ use crate::{
 pub mod position;
 pub mod velocity;
 
-const N_OF_BODYS: usize = 10;
+const N_OF_BODYS: usize = 1;
 
 pub fn word_init(ecs: World) -> World {
     let mut ecs = ecs;
@@ -30,12 +30,13 @@ pub fn word_init(ecs: World) -> World {
         let pos_x: f64 = rand::random_range(100.0..(WINDOW_FRAME_X as f64 - 100.0));
         let pos_y: f64 = rand::random_range(100.0..(WINDOW_FRAME_Y as f64 - 100.0));
 
-        let vel_x: f64 = rand::random_range(-5.0..=5.0);
-        let vel_y: f64 = rand::random_range(-5.0..=5.0);
-        //let vel_x: f64 = 0.0;
-        //let vel_y: f64 = 0.0;
+        //let vel_x: f64 = rand::random_range(-1.0..=1.0);
+        //let vel_y: f64 = rand::random_range(-1.0..=1.0);
+        let vel_x: f64 = 0.0;
+        let vel_y: f64 = 0.0;
 
-        let mass: Mass = rand::random_range(1.0..=10.0);
+        //let mass: Mass = rand::random_range(1.0..=1.0);
+        let mass: Mass = 1.0;
         ecs.spawn_entity(OwnedEntity {
             mass: mass,
             position: Position(pos_x, pos_y),
